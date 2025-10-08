@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CookBook - Discover Amazing Recipes</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/index.css" />
+    <link rel="stylesheet" href="styles/nav.css" />
+    <link rel="stylesheet" href="styles/styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <nav class="nav">
+          <a href="index.html" class="logo">
+            <i class="fas fa-utensils"></i>
+            Cookbook
+          </a>
+
+          <button class="nav-toggle" aria-label="Open menu">
+            <i class="fas fa-bars"></i>
+          </button>
+
+          <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input
+              type="text"
+              class="search-bar"
+              placeholder="Search recipes, ingredients, or chefs..."
+            />
+          </div>
+
+          <ul class="nav-links">
+            <li><a href="search.html">Browse</a></li>
+            <li><a href="search.html">Categories</a></li>
+            <li><a href="search.html">Popular</a></li>
+          </ul>
+
+          <div class="user-actions">
+            <!-- Desktop dropdown -->
+            <div class="dropdown">
+              <button class="btn btn-secondary dropdown-toggle">
+                <i class="fas fa-user"></i> Login
+                <i class="fas fa-caret-down"></i>
+              </button>
+              <div class="dropdown-menu">
+                <a href="login.html" class="dropdown-item"
+                  ><i class="fas fa-sign-in-alt"></i> Sign In</a
+                >
+                <a href="login.html" class="dropdown-item"
+                  ><i class="fas fa-user-plus"></i> Register</a
+                >
+                <div class="dropdown-divider"></div>
+                <a href="newRecipe.html" class="dropdown-item highlight"
+                  ><i class="fas fa-plus"></i> Create Recipe</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile auth links (will be toggled with nav) -->
+          <div class="mobile-auth-links">
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+            <a href="login.html"><i class="fas fa-user-plus"></i> Register</a>
+            <a href="newRecipe.html"
+              ><i class="fas fa-plus"></i> Create Recipe</a
+            >
+          </div>
+        </nav>
+      </div>
+    </header>
+    <script src="scripts/nav.js">
+      // Mobile nav toggle
+    </script>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">Discover Amazing Recipes</h1>
+          <p class="hero-subtitle">
+            Join thousands of home cooks sharing their favorite recipes and
+            culinary adventures
+          </p>
+          <div class="hero-cta">
+            <a href="#popular" class="btn btn-primary btn-large">
+              <i class="fas fa-fire"></i> Start Cooking
+            </a>
+            <a href="search.html" class="btn btn-outline btn-large">
+              <i class="fas fa-compass"></i> Browse Recipes
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Recipes -->
+    <section class="section" id="popular">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Popular This Week</h2>
+          <p class="section-subtitle">
+            The most loved recipes by our community of home cooks
+          </p>
+        </div>
+
+        <div class="recipe-grid">
+          <a href="recipe.html" class="recipe-card">
+            <img
+              src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=300&h=200&fit=crop"
+              alt="Honey Garlic Salmon"
+              class="recipe-image"
+            />
+            <div class="recipe-content">
+              <h3 class="recipe-title">Honey Garlic Glazed Salmon</h3>
+              <div class="recipe-meta">
+                <div class="recipe-author">
+                  <div class="author-avatar">S</div>
+                  <span>Chef Sarah</span>
+                </div>
+                <div class="recipe-stats">
+                  <span class="rating">★★★★★</span>
+                  <span><i class="fas fa-clock"></i> 25 min</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="recipe.html" class="recipe-card">
+            <img
+              src="data:image/jpeg;base64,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"
+              alt="Creamy Pasta"
+              class="recipe-image"
+            />
+            <div class="recipe-content">
+              <h3 class="recipe-title">Creamy Garlic Parmesan Pasta</h3>
+              <div class="recipe-meta">
+                <div class="recipe-author">
+                  <div class="author-avatar">M</div>
+                  <span>Maria R.</span>
+                </div>
+                <div class="recipe-stats">
+                  <span class="rating">★★★★☆</span>
+                  <span><i class="fas fa-clock"></i> 20 min</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="recipe.html" class="recipe-card">
+            <img
+              src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=300&h=200&fit=crop"
+              alt="Burger"
+              class="recipe-image"
+            />
+            <div class="recipe-content">
+              <h3 class="recipe-title">Perfect Juicy Burgers</h3>
+              <div class="recipe-meta">
+                <div class="recipe-author">
+                  <div class="author-avatar">J</div>
+                  <span>James W.</span>
+                </div>
+                <div class="recipe-stats">
+                  <span class="rating">★★★★★</span>
+                  <span><i class="fas fa-clock"></i> 30 min</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="recipe.html" class="recipe-card">
+            <img
+              src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&h=200&fit=crop"
+              alt="Salad Bowl"
+              class="recipe-image"
+            />
+            <div class="recipe-content">
+              <h3 class="recipe-title">Mediterranean Bowl</h3>
+              <div class="recipe-meta">
+                <div class="recipe-author">
+                  <div class="author-avatar">L</div>
+                  <span>Lisa K.</span>
+                </div>
+                <div class="recipe-stats">
+                  <span class="rating">★★★★★</span>
+                  <span><i class="fas fa-clock"></i> 15 min</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="recipe.html" class="recipe-card">
+            <img
+              src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=300&h=200&fit=crop"
+              alt="Chocolate Cake"
+              class="recipe-image"
+            />
+            <div class="recipe-content">
+              <h3 class="recipe-title">Decadent Chocolate Cake</h3>
+              <div class="recipe-meta">
+                <div class="recipe-author">
+                  <div class="author-avatar">A</div>
+                  <span>Anna B.</span>
+                </div>
+                <div class="recipe-stats">
+                  <span class="rating">★★★★★</span>
+                  <span><i class="fas fa-clock"></i> 45 min</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="recipe.html" class="recipe-card">
+            <img
+              src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=300&h=200&fit=crop"
+              alt="Grilled Chicken"
+              class="recipe-image"
+            />
+            <div class="recipe-content">
+              <h3 class="recipe-title">Herb-Crusted Chicken</h3>
+              <div class="recipe-meta">
+                <div class="recipe-author">
+                  <div class="author-avatar">D</div>
+                  <span>David M.</span>
+                </div>
+                <div class="recipe-stats">
+                  <span class="rating">★★★★☆</span>
+                  <span><i class="fas fa-clock"></i> 35 min</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="view-all">
+          <a href="#" class="view-all-link">
+            View All Popular Recipes <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Browse by Category</h2>
+          <p class="section-subtitle">
+            Find the perfect recipe for any occasion or craving
+          </p>
+        </div>
+
+        <div class="categories-grid">
+          <div class="category-card">
+            <img
+              src="https://images.unsplash.com/photo-1544025162-d76694265947?w=300&h=150&fit=crop"
+              alt="Breakfast"
+              class="category-image"
+            />
+            <div class="category-overlay">
+              <span>Breakfast</span>
+            </div>
+          </div>
+
+          <div class="category-card">
+            <img
+              src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&h=150&fit=crop"
+              alt="Lunch"
+              class="category-image"
+            />
+            <div class="category-overlay">
+              <span>Lunch</span>
+            </div>
+          </div>
+
+          <div class="category-card">
+            <img
+              src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=300&h=150&fit=crop"
+              alt="Dinner"
+              class="category-image"
+            />
+            <div class="category-overlay">
+              <span>Dinner</span>
+            </div>
+          </div>
+
+          <div class="category-card">
+            <img
+              src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=300&h=150&fit=crop"
+              alt="Desserts"
+              class="category-image"
+            />
+            <div class="category-overlay">
+              <span>Desserts</span>
+            </div>
+          </div>
+
+          <div class="category-card">
+            <img
+              src="https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?w=300&h=150&fit=crop"
+              alt="Appetizers"
+              class="category-image"
+            />
+            <div class="category-overlay">
+              <span>Appetizers</span>
+            </div>
+          </div>
+
+          <div class="category-card">
+            <img
+              src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&h=150&fit=crop"
+              alt="Healthy"
+              class="category-image"
+            />
+            <div class="category-overlay">
+              <span>Healthy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recently Added -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Recently Added</h2>
+          <p class="section-subtitle">
+            Fresh recipes from our community of passionate cooks
+          </p>
+        </div>
+
+        <div class="recipe-grid">
+          <a href="recipe.html" class="recipe-card">
+            <img
+              src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=300&h=200&fit=crop"
+              alt="Avocado Toast"
+              class="recipe-image"
+            />
+            <div class="recipe-content">
+              <h3 class="recipe-title">Gourmet Avocado Toast</h3>
+              <div class="recipe-meta">
+                <div class="recipe-author">
+                  <div class="author-avatar">E</div>
+                  <span>Emma T.</span>
+                </div>
+                <div class="recipe-stats">
+                  <span class="rating">★★★★★</span>
+                  <span><i class="fas fa-clock"></i> 10 min</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="recipe.html" class="recipe-card">
+            <img
+              src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=300&h=200&fit=crop"
+              alt="Pancakes"
+              class="recipe-image"
+            />
+            <div class="recipe-content">
+              <h3 class="recipe-title">Fluffy Buttermilk Pancakes</h3>
+              <div class="recipe-meta">
+                <div class="recipe-author">
+                  <div class="author-avatar">R</div>
+                  <span>Ryan P.</span>
+                </div>
+                <div class="recipe-stats">
+                  <span class="rating">★★★★☆</span>
+                  <span><i class="fas fa-clock"></i> 20 min</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="recipe.html" class="recipe-card">
+            <img
+              src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=300&h=200&fit=crop"
+              alt="Stir Fry"
+              class="recipe-image"
+            />
+            <div class="recipe-content">
+              <h3 class="recipe-title">Vegetable Stir Fry</h3>
+              <div class="recipe-meta">
+                <div class="recipe-author">
+                  <div class="author-avatar">K</div>
+                  <span>Kim L.</span>
+                </div>
+                <div class="recipe-stats">
+                  <span class="rating">★★★★★</span>
+                  <span><i class="fas fa-clock"></i> 15 min</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="recipe.html" class="recipe-card">
+            <img
+              src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=300&h=200&fit=crop"
+              alt="Soup"
+              class="recipe-image"
+            />
+            <div class="recipe-content">
+              <h3 class="recipe-title">Creamy Tomato Basil Soup</h3>
+              <div class="recipe-meta">
+                <div class="recipe-author">
+                  <div class="author-avatar">C</div>
+                  <span>Chris H.</span>
+                </div>
+                <div class="recipe-stats">
+                  <span class="rating">★★★★★</span>
+                  <span><i class="fas fa-clock"></i> 30 min</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="view-all">
+          <a href="#" class="view-all-link">
+            See All New Recipes <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Content -->
+    <section class="section featured">
+      <div class="container">
+        <div class="featured-content">
+          <div>
+            <img
+              src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&h=300&fit=crop"
+              alt="Recipe of the Day"
+              class="featured-image"
+            />
+          </div>
+          <div class="featured-text">
+            <h3>Recipe of the Day</h3>
+            <p>
+              Every day we feature an exceptional recipe that showcases the
+              creativity and skill of our community. Today's featured dish
+              combines fresh seasonal ingredients with classic techniques for an
+              unforgettable dining experience.
+            </p>
+            <a href="recipe.html" class="btn btn-primary">
+              <i class="fas fa-star"></i> View Featured Recipe
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chef Spotlight -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Chef Spotlight</h2>
+          <p class="section-subtitle">
+            Meet the talented cooks who make our community amazing
+          </p>
+        </div>
+
+        <div class="chef-spotlight">
+          <div class="chef-info">
+            <img
+              src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop&crop=face"
+              alt="Chef of the Month"
+              class="chef-avatar"
+            />
+            <div>
+              <div class="chef-name">Sarah Martinez</div>
+              <div class="chef-title">Home Cook & Food Blogger</div>
+            </div>
+          </div>
+          <p>
+            "Cooking is my passion, and I love sharing family recipes that have
+            been passed down through generations. My goal is to help others
+            discover the joy of creating delicious meals from scratch."
+          </p>
+          <div style="margin-top: 1rem">
+            <a href="#" class="btn btn-secondary">
+              <i class="fas fa-user"></i> View Profile
+            </a>
+            <a href="#" class="btn btn-primary">
+              <i class="fas fa-utensils"></i> See Recipes
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>CookBook</h4>
+            <p>
+              Discover, share, and enjoy amazing recipes from home cooks around
+              the world.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>Browse</h4>
+            <a href="#">Popular Recipes</a>
+            <a href="#">Recent Recipes</a>
+            <a href="#">Categories</a>
+            <a href="#">Quick & Easy</a>
+            <a href="#">Seasonal</a>
+          </div>
+          <div class="footer-section">
+            <h4>Community</h4>
+            <a href="#">Join CookBook</a>
+            <a href="#">Share Your Recipe</a>
+            <a href="#">Chef Profiles</a>
+            <a href="#">Recipe Collections</a>
+            <a href="#">Cooking Tips</a>
+          </div>
+          <div class="footer-section">
+            <h4>Support</h4>
+            <a href="#">Help Center</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">About Us</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 CookBook. All rights reserved. Made with
+            <i class="fas fa-heart" style="color: #d4735a"></i> for food lovers
+            everywhere.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Search functionality
+      const searchBar = document.querySelector(".search-bar");
+      searchBar.addEventListener("focus", function () {
+        this.parentElement.style.transform = "scale(1.02)";
+      });
+
+      searchBar.addEventListener("blur", function () {
+        this.parentElement.style.transform = "scale(1)";
+      });
+
+      // Recipe card interactions
+      document.querySelectorAll(".recipe-card").forEach((card) => {
+        card.addEventListener("click", function () {
+          // Simulate navigation to recipe page
+          console.log(
+            "Navigate to recipe:",
+            this.querySelector(".recipe-title").textContent
+          );
+        });
+      });
+
+      // Category card interactions
+      document.querySelectorAll(".category-card").forEach((card) => {
+        card.addEventListener("click", function () {
+          // Simulate navigation to category page
+          console.log(
+            "Navigate to category:",
+            this.querySelector(".category-overlay span").textContent
+          );
+        });
+      });
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Animate elements on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      // Observe recipe cards for animation
+      document
+        .querySelectorAll(".recipe-card, .category-card")
+        .forEach((card) => {
+          card.style.opacity = "0";
+          card.style.transform = "translateY(20px)";
+          card.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+          observer.observe(card);
+        });
+
+      // Add loading states for buttons
+      document.querySelectorAll(".btn").forEach((button) => {
+        button.addEventListener("click", function (e) {
+          if (this.href === "#" || this.href.includes("#")) {
+            e.preventDefault();
+          }
+
+          // Add visual feedback
+          this.style.transform = "scale(0.98)";
+          setTimeout(() => {
+            this.style.transform = "";
+          }, 150);
+        });
+      });
+    </script>
+  </body>
+</html>

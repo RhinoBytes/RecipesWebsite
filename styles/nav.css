@@ -1,0 +1,359 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: #fefefe;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header & Navigation */
+.header {
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  flex-wrap: wrap;
+  gap: 1rem; /* Add consistent gap */
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #d4735a;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #d4735a;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #d4735a;
+}
+
+.search-container {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+  margin: 0 2rem;
+}
+
+.search-bar {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 2px solid #f0d5cf;
+  border-radius: 25px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: #d4735a;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #b85c42;
+}
+
+.user-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* Dropdown Styling */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dropdown-toggle .fa-caret-down {
+  margin-left: 0.25rem;
+  transition: transform 0.2s;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 180px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem 0;
+  margin-top: 0.5rem;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown:hover .fa-caret-down,
+.dropdown:focus-within .fa-caret-down {
+  transform: rotate(180deg);
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  color: #333;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: #f9f9f9;
+  color: #d4735a;
+}
+
+.dropdown-item.highlight {
+  color: #d4735a;
+  font-weight: 500;
+}
+
+.dropdown-item.highlight:hover {
+  background-color: #fef0eb;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background-color: #f0d5cf;
+  margin: 0.5rem 0;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  /* Header container - make sure it maintains proper height */
+  .header .container {
+    position: relative; /* For absolute positioning inside */
+  }
+
+  .nav {
+    padding: 0.5rem 0;
+    gap: 0.5rem;
+    position: relative;
+  }
+
+  /* Logo positioning */
+  .logo {
+    font-size: 1.7rem;
+    padding: 0.25rem 0;
+    z-index: 101; /* Above expanded content */
+    margin-right: auto; /* Push logo to the left */
+  }
+
+  /* Fix toggle button positioning to be absolute to the container */
+  .nav-toggle {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 1rem; /* Fixed position from top */
+    padding: 0.25rem;
+    margin: 0;
+    z-index: 101; /* Make sure it's always on top */
+  }
+
+  .nav-toggle.active {
+    transform: rotate(90deg); /* Just rotate, don't change position */
+  }
+
+  /* Hide search container by default in mobile view */
+  .search-container {
+    order: 1;
+    width: 100%;
+    margin: 0;
+    max-width: none;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+  }
+
+  .search-bar {
+    padding: 0.5rem 1rem 0.5rem 2.5rem; /* Reduced padding */
+  }
+
+  .nav-links,
+  .user-actions,
+  .mobile-auth-links {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem; /* Reduced gap */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+    opacity: 0;
+    visibility: hidden;
+    margin: 0; /* Remove margins */
+    padding: 0; /* Remove padding */
+  }
+
+  /* Create a clear separation between the header and menu */
+  .nav-links.nav-open,
+  .user-actions.nav-open,
+  .mobile-auth-links.nav-open,
+  .search-container.nav-open {
+    max-height: 500px;
+    opacity: 1;
+    visibility: visible;
+    margin-top: 0.5rem !important;
+    border-top: 1px solid #f0d5cf;
+    padding-top: 0.5rem;
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0.25rem 0;
+    width: 100%;
+  }
+
+  .user-actions {
+    order: 3;
+  }
+
+  .user-actions a {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+  }
+
+  /* Hide dropdown button in mobile */
+  .dropdown-toggle {
+    display: none;
+  }
+
+  /* Show mobile auth links instead of dropdown */
+  .mobile-auth-links {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .mobile-auth-links a {
+    display: block;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    padding: 0.25rem 0;
+    width: 100%;
+  }
+
+  .mobile-auth-links a:hover {
+    color: #d4735a;
+  }
+
+  /* Hide regular dropdown in mobile view */
+  .dropdown-menu {
+    display: none !important;
+  }
+
+  /* Restructure the nav to keep logo and toggle in the same row */
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  /* All other elements move to second row when expanded */
+  .search-container,
+  .nav-links,
+  .user-actions,
+  .mobile-auth-links {
+    flex-basis: 100%;
+    order: 2;
+  }
+
+  /* Other responsive adjustments */
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .featured-content {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
+/* Add this class for desktop only */
+@media (min-width: 993px) {
+  .mobile-auth-links {
+    display: none;
+  }
+}

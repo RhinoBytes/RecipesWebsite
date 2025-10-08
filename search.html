@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browse Recipes - CookBook</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/styles.css" />
+    <link rel="stylesheet" href="styles/search.css" />
+    <link rel="stylesheet" href="styles/nav.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <nav class="nav">
+          <a href="index.html" class="logo">
+            <i class="fas fa-utensils"></i>
+            Cookbook
+          </a>
+
+          <button class="nav-toggle" aria-label="Open menu">
+            <i class="fas fa-bars"></i>
+          </button>
+
+          <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input
+              type="text"
+              class="search-bar"
+              placeholder="Search recipes, ingredients, or chefs..."
+            />
+          </div>
+
+          <ul class="nav-links">
+            <li><a href="search.html">Browse</a></li>
+            <li><a href="search.html">Categories</a></li>
+            <li><a href="search.html">Popular</a></li>
+          </ul>
+
+          <div class="user-actions">
+            <!-- Desktop dropdown -->
+            <div class="dropdown">
+              <button class="btn btn-secondary dropdown-toggle">
+                <i class="fas fa-user"></i> Login
+                <i class="fas fa-caret-down"></i>
+              </button>
+              <div class="dropdown-menu">
+                <a href="login.html" class="dropdown-item"
+                  ><i class="fas fa-sign-in-alt"></i> Sign In</a
+                >
+                <a href="login.html" class="dropdown-item"
+                  ><i class="fas fa-user-plus"></i> Register</a
+                >
+                <div class="dropdown-divider"></div>
+                <a href="newRecipe.html" class="dropdown-item highlight"
+                  ><i class="fas fa-plus"></i> Create Recipe</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile auth links (will be toggled with nav) -->
+          <div class="mobile-auth-links">
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+            <a href="login.html"><i class="fas fa-user-plus"></i> Register</a>
+            <a href="newRecipe.html"
+              ><i class="fas fa-plus"></i> Create Recipe</a
+            >
+          </div>
+        </nav>
+      </div>
+    </header>
+    <script src="scripts/nav.js">
+      // Mobile nav toggle
+    </script>
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="container">
+        <h1 class="page-title">Browse Recipes</h1>
+        <p class="page-subtitle">
+          Discover delicious recipes from our community of home cooks and
+          professional chefs
+        </p>
+      </div>
+    </div>
+
+    <!-- Search and Filter Controls -->
+    <div class="controls-section">
+      <div class="container">
+        <div class="search-filters">
+          <div class="page-search-input">
+            <i class="fas fa-search page-search-icon"></i>
+            <input
+              type="text"
+              class="search-input"
+              placeholder="Search recipes..."
+              id="searchInput"
+            />
+          </div>
+          <div class="filter-row">
+            <select class="filter-select" id="categoryFilter">
+              <option value="all">All Categories</option>
+              <option value="breakfast">Breakfast</option>
+              <option value="lunch">Lunch</option>
+              <option value="dinner">Dinner</option>
+              <option value="desserts">Desserts</option>
+            </select>
+            <select class="filter-select" id="sortFilter">
+              <option value="recent">Recent</option>
+              <option value="popular">Popular</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Info -->
+    <div class="results-info">
+      <div class="container">
+        <div class="results-text" id="resultsText">Showing recent recipes</div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="recipes-section">
+      <div class="container">
+        <!-- Recipe Grid -->
+        <div class="recipes-grid" id="recipesGrid">
+          <!-- Recipe cards will be populated by JavaScript -->
+        </div>
+
+        <!-- Load More Button -->
+        <div class="load-more-section" id="loadMoreSection">
+          <button class="load-more-btn" id="loadMoreBtn">
+            <i class="fas fa-plus"></i> Load More Recipes
+          </button>
+        </div>
+
+        <!-- No Results State -->
+        <div class="no-results hidden" id="noResults">
+          <div class="no-results-icon">
+            <i class="fas fa-search"></i>
+          </div>
+          <h3>No recipes found</h3>
+          <p>
+            We couldn't find any recipes matching your search. Try different
+            keywords or browse all recipes.
+          </p>
+          <a href="#" class="browse-all-link" onclick="clearSearch()">
+            <i class="fas fa-grid"></i> Browse All Recipes
+          </a>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading hidden" id="loadingState">
+          <i class="fas fa-spinner"></i>
+          <p>Loading recipes...</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Sample recipe data
+      const allRecipes = [
+        {
+          id: 1,
+          title: "Honey Garlic Glazed Salmon",
+          author: "Chef Sarah Martinez",
+          cookTime: "25 min",
+          category: "dinner",
+          image:
+            "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&h=200&fit=crop",
+          popularity: 95,
+          date: new Date("2024-03-15"),
+        },
+        {
+          id: 2,
+          title: "Classic Blueberry Pancakes",
+          author: "Emma Johnson",
+          cookTime: "20 min",
+          category: "breakfast",
+          image:
+            "https://www.kulickspancakerecipes.com/wp-content/uploads/2022/03/Blueberry-pancake-recipe.jpg",
+          popularity: 88,
+          date: new Date("2024-03-14"),
+        },
+        {
+          id: 3,
+          title: "Mediterranean Quinoa Bowl",
+          author: "Alex Chen",
+          cookTime: "15 min",
+          category: "lunch",
+          image:
+            "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&h=200&fit=crop",
+          popularity: 92,
+          date: new Date("2024-03-13"),
+        },
+        {
+          id: 4,
+          title: "Chocolate Lava Cake",
+          author: "Marie Dubois",
+          cookTime: "30 min",
+          category: "desserts",
+          image:
+            "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=200&fit=crop",
+          popularity: 97,
+          date: new Date("2024-03-12"),
+        },
+        {
+          id: 5,
+          title: "Avocado Toast Supreme",
+          author: "Mike Rodriguez",
+          cookTime: "10 min",
+          category: "breakfast",
+          image:
+            "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&h=200&fit=crop",
+          popularity: 85,
+          date: new Date("2024-03-11"),
+        },
+        {
+          id: 6,
+          title: "Thai Green Curry",
+          author: "Lila Patel",
+          cookTime: "35 min",
+          category: "dinner",
+          image:
+            "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=400&h=200&fit=crop",
+          popularity: 90,
+          date: new Date("2024-03-10"),
+        },
+        {
+          id: 7,
+          title: "Caesar Salad Wraps",
+          author: "Tom Wilson",
+          cookTime: "12 min",
+          category: "lunch",
+          image: null,
+          popularity: 78,
+          date: new Date("2024-03-09"),
+        },
+        {
+          id: 8,
+          title: "Strawberry Cheesecake",
+          author: "Isabella Garcia",
+          cookTime: "45 min",
+          category: "desserts",
+          image:
+            "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&h=200&fit=crop",
+          popularity: 94,
+          date: new Date("2024-03-08"),
+        },
+        {
+          id: 9,
+          title: "Protein Smoothie Bowl",
+          author: "Jake Thompson",
+          cookTime: "5 min",
+          category: "breakfast",
+          image:
+            "https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?w=400&h=200&fit=crop",
+          popularity: 82,
+          date: new Date("2024-03-07"),
+        },
+        {
+          id: 10,
+          title: "Beef Stir Fry",
+          author: "Anna Kim",
+          cookTime: "18 min",
+          category: "dinner",
+          image:
+            "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=200&fit=crop",
+          popularity: 87,
+          date: new Date("2024-03-06"),
+        },
+        {
+          id: 11,
+          title: "Grilled Chicken Sandwich",
+          author: "David Brown",
+          cookTime: "22 min",
+          category: "lunch",
+          image:
+            "https://thefamilydinnerproject.org/wp-content/uploads/2014/07/Easy-grilled-chicken-sandwich.jpg",
+          popularity: 79,
+          date: new Date("2024-03-05"),
+        },
+        {
+          id: 12,
+          title: "Tiramisu Cups",
+          author: "Sofia Romano",
+          cookTime: "40 min",
+          category: "desserts",
+          image:
+            "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&h=200&fit=crop",
+          popularity: 91,
+          date: new Date("2024-03-04"),
+        },
+      ];
+
+      // State management
+      let currentRecipes = [];
+      let displayedRecipes = [];
+      let recipesPerLoad = 12;
+      let currentSearch = "";
+      let currentCategory = "all";
+      let currentSort = "recent";
+
+      // DOM elements
+      const searchInput = document.getElementById("searchInput");
+      const categoryFilter = document.getElementById("categoryFilter");
+      const sortFilter = document.getElementById("sortFilter");
+      const recipesGrid = document.getElementById("recipesGrid");
+      const resultsText = document.getElementById("resultsText");
+      const loadMoreSection = document.getElementById("loadMoreSection");
+      const loadMoreBtn = document.getElementById("loadMoreBtn");
+      const noResults = document.getElementById("noResults");
+      const loadingState = document.getElementById("loadingState");
+
+      // Initialize the page
+      function init() {
+        currentRecipes = [...allRecipes];
+        sortRecipes();
+        loadInitialRecipes();
+        setupEventListeners();
+      }
+
+      // Setup event listeners
+      function setupEventListeners() {
+        searchInput.addEventListener("input", debounce(handleSearch, 300));
+        categoryFilter.addEventListener("change", handleCategoryChange);
+        sortFilter.addEventListener("change", handleSortChange);
+        loadMoreBtn.addEventListener("click", loadMoreRecipes);
+      }
+
+      // Debounce function for search
+      function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, wait);
+        };
+      }
+
+      // Handle search
+      function handleSearch() {
+        currentSearch = searchInput.value.trim().toLowerCase();
+        filterAndDisplayRecipes();
+      }
+
+      // Handle category change
+      function handleCategoryChange() {
+        currentCategory = categoryFilter.value;
+        filterAndDisplayRecipes();
+      }
+
+      // Handle sort change
+      function handleSortChange() {
+        currentSort = sortFilter.value;
+        sortRecipes();
+        loadInitialRecipes();
+      }
+
+      // Filter and display recipes
+      function filterAndDisplayRecipes() {
+        showLoading();
+
+        // Simulate loading delay
+        setTimeout(() => {
+          // Filter recipes
+          currentRecipes = allRecipes.filter((recipe) => {
+            const matchesSearch =
+              !currentSearch ||
+              recipe.title.toLowerCase().includes(currentSearch);
+            const matchesCategory =
+              currentCategory === "all" || recipe.category === currentCategory;
+
+            return matchesSearch && matchesCategory;
+          });
+
+          sortRecipes();
+          loadInitialRecipes();
+          hideLoading();
+        }, 300);
+      }
+
+      // Sort recipes
+      function sortRecipes() {
+        currentRecipes.sort((a, b) => {
+          if (currentSort === "popular") {
+            return b.popularity - a.popularity;
+          } else {
+            return b.date - a.date;
+          }
+        });
+      }
+
+      // Load initial recipes
+      function loadInitialRecipes() {
+        displayedRecipes = currentRecipes.slice(0, recipesPerLoad);
+        renderRecipes();
+        updateResultsText();
+        updateLoadMoreButton();
+      }
+
+      // Load more recipes
+      function loadMoreRecipes() {
+        const currentCount = displayedRecipes.length;
+        const newRecipes = currentRecipes.slice(
+          currentCount,
+          currentCount + recipesPerLoad
+        );
+        displayedRecipes.push(...newRecipes);
+
+        renderRecipes();
+        updateLoadMoreButton();
+      }
+
+      // Render recipes
+      function renderRecipes() {
+        if (displayedRecipes.length === 0) {
+          showNoResults();
+          return;
+        }
+
+        hideNoResults();
+
+        recipesGrid.innerHTML = displayedRecipes
+          .map(
+            (recipe) => `
+                <div class="recipe-card" onclick="viewRecipe(${recipe.id})">
+                    ${
+                      recipe.image
+                        ? `<img src="${recipe.image}" alt="${recipe.title}" class="recipe-image">`
+                        : `<div class="recipe-image-placeholder">
+                            <i class="fas fa-utensils"></i>
+                        </div>`
+                    }
+                    <div class="recipe-content">
+                        <h3 class="recipe-title">${recipe.title}</h3>
+                        <div class="recipe-author">by ${recipe.author}</div>
+                        <div class="recipe-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                ${recipe.cookTime}
+                            </div>
+                        </div>
+                        <button class="view-recipe-btn">
+                            View Recipe
+                        </button>
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      // Update results text
+      function updateResultsText() {
+        const totalCount = currentRecipes.length;
+        const showingCount = displayedRecipes.length;
+
+        if (currentSearch) {
+          resultsText.textContent = `Found ${totalCount} recipe${
+            totalCount !== 1 ? "s" : ""
+          } for "${currentSearch}"`;
+        } else if (currentCategory !== "all") {
+          const categoryName =
+            categoryFilter.options[categoryFilter.selectedIndex].text;
+          resultsText.textContent = `Showing ${showingCount} of ${totalCount} ${categoryName.toLowerCase()} recipes`;
+        } else {
+          resultsText.textContent = `Showing ${showingCount} of ${totalCount} recipes`;
+        }
+      }
+
+      // Update load more button
+      function updateLoadMoreButton() {
+        if (displayedRecipes.length >= currentRecipes.length) {
+          loadMoreSection.style.display = "none";
+        } else {
+          loadMoreSection.style.display = "block";
+        }
+      }
+
+      // Show/hide states
+      function showNoResults() {
+        recipesGrid.style.display = "none";
+        loadMoreSection.style.display = "none";
+        noResults.classList.remove("hidden");
+      }
+
+      function hideNoResults() {
+        recipesGrid.style.display = "grid";
+        noResults.classList.add("hidden");
+      }
+
+      function showLoading() {
+        loadingState.classList.remove("hidden");
+      }
+
+      function hideLoading() {
+        loadingState.classList.add("hidden");
+      }
+
+      // Clear search and return to browse all
+      function clearSearch() {
+        searchInput.value = "";
+        categoryFilter.value = "all";
+        currentSearch = "";
+        currentCategory = "all";
+        filterAndDisplayRecipes();
+      }
+
+      // View recipe (placeholder function)
+      function viewRecipe(recipeId) {
+        // In a real app, this would navigate to the recipe detail page
+        console.log("Viewing recipe:", recipeId);
+        alert(
+          `Viewing recipe ${recipeId}. In a real app, this would navigate to the recipe detail page.`
+        );
+      }
+
+      // Initialize when page loads
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,288 @@
+:root {
+  /* ==============================
+     Colors
+  ============================== */
+  --color-primary: #d4735a; /* Warm terracotta */
+  --color-primary-dark: #b85c42; /* Dark terracotta */
+  --color-primary-light: #fef9f7; /* Soft accent background */
+  --color-text: #333; /* Main text */
+  --color-muted: #666; /* Muted text */
+  --color-background: #f8f9fa; /* Page background */
+  --color-border: #f0d5cf; /* Standard border */
+  --color-white: #ffffff; /* White */
+  --color-success: #28a745;
+  --color-warning: #ffc107;
+  --color-danger: #dc3545;
+
+  /* Image placeholder gradient */
+  --gradient-placeholder: linear-gradient(135deg, #f0d5cf, #e9c5b8);
+  --gradient-primary: linear-gradient(
+    45deg,
+    var(--color-primary),
+    var(--color-primary-dark)
+  );
+  --gradient-header: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-primary-dark) 100%
+  );
+
+  /* ==============================
+     Typography
+  ============================== */
+  --font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Font sizes (expanded typography scale) */
+  --fs-hero: 3rem; /* Hero/main page titles */
+  --fs-xxl: 2.5rem; /* Section titles / page titles */
+  --fs-xl: 1.8rem; /* Header / subsection */
+  --fs-lg: 1.5rem; /* Card titles, medium headings */
+  --fs-md: 1.2rem; /* Body text, subtitles */
+  --fs-base: 1rem; /* Standard body text */
+  --fs-sm: 0.9rem; /* Meta, small text */
+  --fs-xs: 0.8rem; /* Labels, tiny text */
+
+  /* ==============================
+     Spacing (tokens)
+  ============================== */
+  --space-xxs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-xxl: 3rem;
+  --space-xxxl: 4rem;
+
+  /* ==============================
+     Border & Radius
+  ============================== */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-round: 50%;
+
+  /* ==============================
+     Shadows
+  ============================== */
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-card-hover: 0 8px 32px rgba(0, 0, 0, 0.15);
+  --shadow-text: 0 2px 4px rgba(0, 0, 0, 0.3);
+
+  /* ==============================
+     Buttons (system)
+  ============================== */
+  --btn-padding: 0.75rem 1.5rem;
+  --btn-border-radius: var(--radius-md);
+  --btn-font-size: var(--fs-base);
+  --btn-font-weight: var(--font-weight-medium);
+  --btn-transition: all 0.2s;
+
+  /* ==============================
+     Breakpoints
+  ============================== */
+  --bp-mobile: 480px;
+  --bp-tablet: 768px;
+  --bp-desktop: 968px;
+  --bp-wide: 1200px;
+}
+
+/* ==============================
+   Base Styles
+============================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+/* ==============================
+   Container System
+============================== */
+.container {
+  max-width: var(--bp-wide);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* ==============================
+   Typography Classes
+============================== */
+.text-hero {
+  font-size: var(--fs-hero);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+}
+
+.text-xxl {
+  font-size: var(--fs-xxl);
+  font-weight: var(--font-weight-bold);
+}
+
+.text-xl {
+  font-size: var(--fs-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-lg {
+  font-size: var(--fs-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-md {
+  font-size: var(--fs-md);
+}
+
+.text-base {
+  font-size: var(--fs-base);
+}
+
+.text-sm {
+  font-size: var(--fs-sm);
+}
+
+.text-xs {
+  font-size: var(--fs-xs);
+}
+
+.text-muted {
+  color: var(--color-muted);
+}
+
+/* ==============================
+   Button System
+============================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--btn-padding);
+  border: none;
+  border-radius: var(--btn-border-radius);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--btn-transition);
+  background: var(--gradient-primary);
+  color: var(--color-white);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+}
+
+.btn--secondary {
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-border);
+}
+
+.btn--secondary:hover {
+  background: #f5ede8;
+}
+
+.btn--small {
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--fs-sm);
+}
+
+.btn--large {
+  padding: var(--space-md) var(--space-xl);
+  font-size: var(--fs-md);
+}
+
+/* ==============================
+   Card System
+============================== */
+.card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card--accent {
+  background: var(--color-primary-light);
+  border-color: var(--color-border);
+}
+
+/* ==============================
+   Utility Classes
+============================== */
+.text-center {
+  text-align: center;
+}
+.text-left {
+  text-align: left;
+}
+.text-right {
+  text-align: right;
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+.mb-xs {
+  margin-bottom: var(--space-xs);
+}
+.mb-sm {
+  margin-bottom: var(--space-sm);
+}
+.mb-md {
+  margin-bottom: var(--space-md);
+}
+.mb-lg {
+  margin-bottom: var(--space-lg);
+}
+.mb-xl {
+  margin-bottom: var(--space-xl);
+}
+
+.mt-0 {
+  margin-top: 0;
+}
+.mt-xs {
+  margin-top: var(--space-xs);
+}
+.mt-sm {
+  margin-top: var(--space-sm);
+}
+.mt-md {
+  margin-top: var(--space-md);
+}
+.mt-lg {
+  margin-top: var(--space-lg);
+}
+.mt-xl {
+  margin-top: var(--space-xl);
+}
+
+/* ==============================
+   Base Responsive Design
+============================== */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--space-md);
+  }
+}
